@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow | Premium Project Management</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script>
+        // Critical Auth Switching Logic (Inline for zero-latency/fail-proof)
+        window.toggleAuthMode = (mode) => {
+            const loginSection = document.getElementById('login-section');
+            const registerSection = document.getElementById('register-section');
+            if (loginSection && registerSection) {
+                if (mode === 'register') {
+                    loginSection.classList.add('hidden');
+                    registerSection.classList.remove('hidden');
+                } else {
+                    registerSection.classList.add('hidden');
+                    loginSection.classList.remove('hidden');
+                }
+            } else {
+                console.error('Auth sections not found');
+            }
+        };
+    </script>
+</head>
+<body>
+    <div id="app">
+        <!-- Auth View -->
+        <div id="auth-view" class="view">
+            <div class="auth-card glass">
+                <div class="logo">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <div id="login-section">
+                    <h1>Welcome Back</h1>
+                    <p>Manage your projects with elegance.</p>
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Sign In</button>
+                    </form>
+                    <div class="auth-footer">
+                        Don't have an account? <a href="#" id="show-register" onclick="toggleAuthMode('register')">Register</a>
+                    </div>
+                </div>
+
+                <div id="register-section" class="hidden">
+                    <h1>Create Account</h1>
+                    <p>Join the TaskFlow team today.</p>
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label>Username</label>
+                            <input type="text" id="reg-username" placeholder="johndoe" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="reg-email" placeholder="name@company.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Password</label>
+                            <input type="password" id="reg-password" placeholder="••••••••" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Role</label>
+                            <select id="reg-role" style="width: 100%; padding: 0.75rem; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 12px; color: white;">
+                                <option value="member">Team Member</option>
+                                <option value="manager">Project Manager</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </form>
+                    <div class="auth-footer">
+                        Already have an account? <a href="#" id="show-login" onclick="toggleAuthMode('login')">Sign In</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view hidden">
+            <aside class="sidebar glass">
+                <div class="logo">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>TaskFlow</span>
+                </div>
+                <nav>
+                    <a href="#" class="active" data-view="overview"><i data-lucide="home"></i> Overview</a>
+                    <a href="#" data-view="projects" id="nav-projects"><i data-lucide="briefcase"></i> Projects</a>
+                    <a href="#" data-view="tasks" id="nav-tasks"><i data-lucide="check-square"></i> My Tasks</a>
+                    <a href="#" data-view="admin" id="nav-admin" class="hidden"><i data-lucide="shield"></i> Admin</a>
+                </nav>
+                <div class="user-profile">
+                    <div class="avatar" id="user-avatar">JD</div>
+                    <div class="user-info">
+                        <span id="user-name">John Doe</span>
+                        <span id="user-role">Project Manager</span>
+                    </div>
+                    <button id="logout-btn"><i data-lucide="log-out"></i></button>
+                </div>
+            </aside>
+
+            <main class="content">
+                <header>
+                    <h2 id="view-title">Overview</h2>
+                    <div class="header-actions">
+                        <div class="notifications" id="notif-bell">
+                            <i data-lucide="bell"></i>
+                            <span class="badge hidden"></span>
+                            <div class="notif-dropdown glass hidden" id="notif-list">
+                                <div class="notif-header">Notifications</div>
+                                <div class="notif-items">
+                                    <div class="empty-notif">No new notifications</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <div id="view-content" class="fade-in">
+                    <!-- Dynamic content will be injected here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="modal-container" class="modal-overlay hidden">
+        <div class="modal glass">
+            <div class="modal-header">
+                <h3 id="modal-title">Create Project</h3>
+                <button class="close-modal"><i data-lucide="x"></i></button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
